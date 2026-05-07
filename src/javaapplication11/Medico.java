@@ -1,35 +1,34 @@
-package javaapplication10;
+package javaapplication11;
 
 import java.util.ArrayList;
 
-public class Medico extends Pessoa {
+public class Medico extends  Funcionario{
 
     private int CRM;
     private String h_inicio;
     private String h_fim;
-    private double salario;
     private Especialidade especialidade;
     private ArrayList<PlanoSaude> planos = new ArrayList<PlanoSaude>();
 
-    public Medico(int CRM, String h_inicio, String h_fim, double salario, Especialidade especialidade, String nome, String endereco, String cpf, String telefone) {
-        super(nome, endereco, cpf, telefone);
+    public Medico(int CRM, String h_inicio, String h_fim, Especialidade especialidade, double salario, String nome, String endereco, String cpf, String telefone) {
+        super(salario, nome, endereco, cpf, telefone);
         this.CRM = CRM;
         this.h_inicio = h_inicio;
         this.h_fim = h_fim;
-        this.salario = salario;
         this.especialidade = especialidade;
     }
+
 
     public void getInfo() {
         System.out.println("Informações: Nome: " + getNome() + " | CRM: " + getCRM() + " | Especialidade: " + getEspecialidade().getNome() + " | Horário: " + getH_inicio() + " - " + getH_fim() + " | Salário: " + getSalario());
     }
 
     public void adicionarPlano(PlanoSaude plano) {
-        planos.add(plano);
+        getPlanos().add(plano);
     }
 
     public boolean aceitaPlano(PlanoSaude plano) {
-        return planos.contains(plano);
+        return getPlanos().contains(plano);
     }
 
     /**
@@ -76,20 +75,6 @@ public class Medico extends Pessoa {
 
     /**
      * @return the salario
-     */
-    public double getSalario() {
-        return salario;
-    }
-
-    /**
-     * @param salario the salario to set
-     */
-    public void setSalario(double salario) {
-        this.salario = salario;
-    }
-
-    /**
-     * @return the especialidade
      */
     public Especialidade getEspecialidade() {
         return especialidade;
